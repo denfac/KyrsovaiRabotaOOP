@@ -1,5 +1,9 @@
 package shop;
 
+import shop.domain.Clothing;
+import shop.domain.Electronics;
+import shop.domain.Product;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;

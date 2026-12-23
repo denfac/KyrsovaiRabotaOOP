@@ -1,4 +1,4 @@
-package shop;
+package shop.domain;
 
 import java.time.LocalDateTime;
 
@@ -7,7 +7,7 @@ public class Payment {
     private long orderId;
     private LocalDateTime paymentDate;
     private double amount;
-    private String status; // Completed, Failed, Pending
+    private String status;
 
     public Payment(long paymentId, long orderId, LocalDateTime paymentDate,
                    double amount, String status) {

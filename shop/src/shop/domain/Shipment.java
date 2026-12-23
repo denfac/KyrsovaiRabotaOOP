@@ -1,4 +1,4 @@
-package shop;
+package shop.domain;
 
 import java.time.LocalDateTime;
 
@@ -6,7 +6,7 @@ public class Shipment {
     private long shipmentId;
     private long orderId;
     private LocalDateTime shipmentDate;
-    private String status; // Shipped, InTransit, Delivered
+    private String status;
     private String trackingNumber;
 
     public Shipment(long shipmentId, long orderId, LocalDateTime shipmentDate,

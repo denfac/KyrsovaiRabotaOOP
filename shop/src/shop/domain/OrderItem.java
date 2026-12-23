@@ -1,11 +1,11 @@
-package shop;
+package shop.domain;
 
-public class CartItem {
+public class OrderItem {
     private long productId;
     private int quantity;
     private double price;
 
-    public CartItem(long productId, int quantity, double price) {
+    public OrderItem(long productId, int quantity, double price) {
         this.productId = productId;
         this.quantity = quantity;
         this.price = price;
@@ -17,6 +17,6 @@ public class CartItem {
 
     @Override
     public String toString() {
-        return "CartItem{productId=" + productId + ", qty=" + quantity + "}";
+        return "OrderItem{productId=" + productId + ", qty=" + quantity + ", price=" + price + "}";
     }
 }

@@ -1,4 +1,4 @@
-package shop;
+package shop.domain;
 
 public class Clothing extends Product {
     private String size;

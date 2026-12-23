@@ -1,4 +1,4 @@
-package shop;
+package shop.domain;
 
 import java.time.LocalDateTime;
 
@@ -6,7 +6,7 @@ public class Review {
     private long reviewId;
     private long productId;
     private long customerId;
-    private double rating; // 1..5
+    private double rating;
     private String comment;
     private LocalDateTime reviewDate;
 

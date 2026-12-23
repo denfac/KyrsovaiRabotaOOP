@@ -1,4 +1,4 @@
-package shop;
+package shop.domain;
 
 public abstract class Product implements Searchable, Reportable, Cloneable, Comparable<Product> {
     private int id;
@@ -26,8 +26,6 @@ public abstract class Product implements Searchable, Reportable, Cloneable, Comp
     public void setQuantity(int quantity) { this.quantity = quantity; }
 
     public abstract double calculateDiscount();
-
-    // НОВОЕ для Лабы 5: категория товара (для Map и фильтрации)
     public abstract String getCategory();
 
     public String getInfo() {
@@ -69,7 +67,6 @@ public abstract class Product implements Searchable, Reportable, Cloneable, Comp
         return super.clone();
     }
 
-    // НОВОЕ для Лабы 5: сортировка по цене, затем по ID
     @Override
     public int compareTo(Product other) {
         int cmp = Double.compare(this.price, other.price);

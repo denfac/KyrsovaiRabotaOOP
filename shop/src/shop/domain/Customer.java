@@ -1,4 +1,4 @@
-package shop;
+package shop.domain;
 
 import java.time.LocalDate;
 
@@ -30,9 +30,7 @@ public class Customer {
     public String getAddress() { return address; }
     public LocalDate getRegistrationDate() { return registrationDate; }
 
-    public String getFullName() {
-        return firstName + " " + lastName;
-    }
+    public String getFullName() { return firstName + " " + lastName; }
 
     @Override
     public String toString() {

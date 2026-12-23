@@ -1,4 +1,4 @@
-package shop;
+package shop.domain;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;

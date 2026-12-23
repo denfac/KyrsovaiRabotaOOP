@@ -1,4 +1,4 @@
-package shop;
+package shop.domain;
 
 import java.util.List;
 

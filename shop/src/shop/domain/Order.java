@@ -1,4 +1,4 @@
-package shop;
+package shop.domain;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -7,7 +7,7 @@ public class Order {
     private long orderId;
     private long customerId;
     private LocalDateTime orderDate;
-    private String status; // Pending, Shipped, Delivered, Cancelled
+    private String status;
     private double totalAmount;
     private List<OrderItem> items;
 

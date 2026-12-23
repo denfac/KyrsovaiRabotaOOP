@@ -1,4 +1,4 @@
-package shop;
+package shop.domain;
 
 public class Electronics extends Product {
     private String brand;

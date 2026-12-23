@@ -1,5 +1,9 @@
 package shop;
 
+import shop.domain.Clothing;
+import shop.domain.Electronics;
+import shop.domain.Product;
+
 import java.time.LocalDate;
 import java.util.*;
 
