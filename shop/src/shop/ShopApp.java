@@ -1,5 +1,6 @@
 package shop;
 
+import shop.application.CollectionsDemo;
 import shop.domain.Clothing;
 import shop.domain.Electronics;
 import shop.domain.Product;
