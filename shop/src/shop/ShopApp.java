@@ -99,6 +99,17 @@ public class ShopApp extends JFrame {
         });
         bottomButtons.add(collectionsBtn);
 
+
+        JButton streamBtn = new JButton("Stream API (Лаба 5 ч.2)");
+        streamBtn.addActionListener(e -> {
+            // Используем тестовые данные из StreamDemo.main через отдельный метод или напрямую:
+            String result = StreamDemo.runDemoWithSampleData();
+            reportArea.setText(result);
+            System.out.println(result);
+        });
+        bottomButtons.add(streamBtn);
+
+
         JPanel bottomPanel = new JPanel(new BorderLayout());
         bottomPanel.add(bottomButtons, BorderLayout.NORTH);
         bottomPanel.add(reportScroll, BorderLayout.CENTER);
