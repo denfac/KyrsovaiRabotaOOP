@@ -62,6 +62,8 @@ public class ShopApp extends JFrame {
         addBtn.addActionListener(e -> openAddProductDialog());
         filterPanel.add(addBtn);
 
+
+
         topPanel.add(searchPanel, BorderLayout.CENTER);
         topPanel.add(filterPanel, BorderLayout.EAST);
 
@@ -88,6 +90,14 @@ public class ShopApp extends JFrame {
         bottomButtons.add(reportBtn);
         bottomButtons.add(totalBtn);
         bottomButtons.add(resetBtn);
+
+        JButton collectionsBtn = new JButton("Коллекции (Лаба 5)");
+        collectionsBtn.addActionListener(e -> {
+            String result = CollectionsDemo.runDemo(products);
+            reportArea.setText(result);
+            System.out.println(result); // дублируем в консоль
+        });
+        bottomButtons.add(collectionsBtn);
 
         JPanel bottomPanel = new JPanel(new BorderLayout());
         bottomPanel.add(bottomButtons, BorderLayout.NORTH);

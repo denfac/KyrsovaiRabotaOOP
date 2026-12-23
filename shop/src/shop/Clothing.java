@@ -8,17 +8,17 @@ public class Clothing extends Product {
         this.size = size;
     }
 
-    public String getSize() {
-        return size;
-    }
-
-    public void setSize(String size) {
-        this.size = size;
-    }
+    public String getSize() { return size; }
+    public void setSize(String size) { this.size = size; }
 
     @Override
     public double calculateDiscount() {
         return getPrice() * 0.15;
+    }
+
+    @Override
+    public String getCategory() {
+        return "Одежда";
     }
 
     @Override

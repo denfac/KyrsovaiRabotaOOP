@@ -11,13 +11,8 @@ public class FoodProduct extends Product {
         this.expirationDate = expirationDate;
     }
 
-    public LocalDate getExpirationDate() {
-        return expirationDate;
-    }
-
-    public void setExpirationDate(LocalDate expirationDate) {
-        this.expirationDate = expirationDate;
-    }
+    public LocalDate getExpirationDate() { return expirationDate; }
+    public void setExpirationDate(LocalDate expirationDate) { this.expirationDate = expirationDate; }
 
     @Override
     public double calculateDiscount() {
@@ -27,6 +22,11 @@ public class FoodProduct extends Product {
         if (daysLeft <= 7) return getPrice() * 0.30;
         if (daysLeft <= 14) return getPrice() * 0.15;
         return 0;
+    }
+
+    @Override
+    public String getCategory() {
+        return "Продукты питания";
     }
 
     @Override

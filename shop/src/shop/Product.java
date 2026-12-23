@@ -1,6 +1,6 @@
 package shop;
 
-public abstract class Product implements Searchable, Reportable, Cloneable {
+public abstract class Product implements Searchable, Reportable, Cloneable, Comparable<Product> {
     private int id;
     private String name;
     private double price;
@@ -13,39 +13,22 @@ public abstract class Product implements Searchable, Reportable, Cloneable {
         this.quantity = quantity;
     }
 
-    public int getId() {
-        return id;
-    }
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public String getName() {
-        return name;
-    }
+    public double getPrice() { return price; }
+    public void setPrice(double price) { this.price = price; }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
+    public int getQuantity() { return quantity; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
 
     public abstract double calculateDiscount();
+
+    // НОВОЕ для Лабы 5: категория товара (для Map и фильтрации)
+    public abstract String getCategory();
 
     public String getInfo() {
         return String.format("ID: %d | %s | Цена: %.2f | Кол-во: %d",
@@ -84,5 +67,13 @@ public abstract class Product implements Searchable, Reportable, Cloneable {
     @Override
     protected Object clone() throws CloneNotSupportedException {
         return super.clone();
+    }
+
+    // НОВОЕ для Лабы 5: сортировка по цене, затем по ID
+    @Override
+    public int compareTo(Product other) {
+        int cmp = Double.compare(this.price, other.price);
+        if (cmp != 0) return cmp;
+        return Integer.compare(this.id, other.id);
     }
 }

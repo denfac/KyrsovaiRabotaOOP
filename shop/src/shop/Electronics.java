@@ -8,17 +8,17 @@ public class Electronics extends Product {
         this.brand = brand;
     }
 
-    public String getBrand() {
-        return brand;
-    }
-
-    public void setBrand(String brand) {
-        this.brand = brand;
-    }
+    public String getBrand() { return brand; }
+    public void setBrand(String brand) { this.brand = brand; }
 
     @Override
     public double calculateDiscount() {
         return getPrice() * 0.10;
+    }
+
+    @Override
+    public String getCategory() {
+        return "Электроника";
     }
 
     @Override
