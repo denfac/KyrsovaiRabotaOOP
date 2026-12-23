@@ -2,13 +2,12 @@ package shop.presentation;
 
 import shop.application.*;
 import shop.domain.*;
-import shop.infrastructure.InMemoryProductRepository;
+import shop.infrastructure.*;
 
 import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
-        // 1. Демонстрация методов Object (как в Лабе 4)
         try {
             System.out.println("=== Демонстрация методов Object ===");
             Product p1 = new Electronics(1, "Телевизор", 30000, 3, "Samsung");
@@ -26,23 +25,24 @@ public class Main {
             ex.printStackTrace();
         }
 
-        // 2. Composition root: собираем зависимости
-        ProductRepository repository = new InMemoryProductRepository();
+        ProductRepository productRepository = new InMemoryProductRepository();
+        CartRepository cartRepository = new InMemoryCartRepository();
+        OrderRepository orderRepository = new InMemoryOrderRepository();
 
         ProductFactoryRegistry registry = new ProductFactoryRegistry();
         registry.register(new ElectronicsFactory());
         registry.register(new ClothingFactory());
         registry.register(new FoodProductFactory());
 
-        ProductService service = new ProductService(repository);
+        ProductService productService = new ProductService(productRepository);
+        CartService cartService = new CartService(productRepository, cartRepository, orderRepository, 1);
 
-        // 3. Начальные данные (через фабрики — без new конкретных товаров)
-        service.addProduct(registry.create("Электроника", service.nextId(), "Ноутбук", 80000, 5, "Lenovo"));
-        service.addProduct(registry.create("Одежда", service.nextId(), "Куртка", 5000, 10, "L"));
-        service.addProduct(registry.create("Продукты питания", service.nextId(), "Молоко", 120, 20, "2"));
-        service.addProduct(registry.create("Продукты питания", service.nextId(), "Хлеб", 60, 30, "10"));
+        productService.addProduct(registry.create("Электроника", productService.nextId(), "Ноутбук", 80000, 5, "Lenovo"));
+        productService.addProduct(registry.create("Одежда", productService.nextId(), "Куртка", 5000, 10, "L"));
+        productService.addProduct(registry.create("Продукты питания", productService.nextId(), "Молоко", 120, 20, "2"));
+        productService.addProduct(registry.create("Продукты питания", productService.nextId(), "Хлеб", 60, 30, "10"));
 
-        // 4. Запуск оконного приложения
-        SwingUtilities.invokeLater(() -> new ShopApp(service, registry).setVisible(true));
+        SwingUtilities.invokeLater(() ->
+                new ShopApp(productService, cartService, registry).setVisible(true));
     }
 }

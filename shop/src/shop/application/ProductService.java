@@ -13,6 +13,10 @@ public class ProductService {
         this.repository = repository;
     }
 
+    public Product findById(int id) {
+        return repository.findById(id).orElse(null);
+    }
+
     public List<Product> getAllProducts() {
         return repository.findAll();
     }
