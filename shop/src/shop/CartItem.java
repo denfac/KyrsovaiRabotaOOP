@@ -1,0 +1,22 @@
+package shop;
+
+public class CartItem {
+    private long productId;
+    private int quantity;
+    private double price;
+
+    public CartItem(long productId, int quantity, double price) {
+        this.productId = productId;
+        this.quantity = quantity;
+        this.price = price;
+    }
+
+    public long getProductId() { return productId; }
+    public int getQuantity() { return quantity; }
+    public double getPrice() { return price; }
+
+    @Override
+    public String toString() {
+        return "CartItem{productId=" + productId + ", qty=" + quantity + "}";
+    }
+}
