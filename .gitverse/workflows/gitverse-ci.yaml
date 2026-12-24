@@ -1,0 +1,35 @@
+name: JavaFX CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Версия сборки'
+        required: false
+        default: '1.0.0'
+  push:
+    branches:
+      - master
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Build with Maven
+        run: mvn -B clean package
+
+      - name: Show build version
+        run: |
+          echo "Build version: ${{ github.event.inputs.version }}"
