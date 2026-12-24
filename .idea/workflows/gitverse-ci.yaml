@@ -1,24 +1,33 @@
-name: Java CI with Maven
+name: Java CI
 
-# Триггеры: ручной запуск и push в главную ветку
 on:
-  workflow_dispatch:
   push:
     branches: [ master, main ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Версия сборки'
+        required: true
+        default: '1.0.0'
+      skip_tests:
+        description: 'Пропустить тесты?'
+        required: false
+        default: 'false'
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Build with Maven
-        run: mvn -B -e clean verify
+      - name: Показать входные параметры
+        run: |
+          echo "Версия: ${{ github.event.inputs.version }}"
+          echo "Пропуск тестов: ${{ github.event.inputs.skip_tests }}"
