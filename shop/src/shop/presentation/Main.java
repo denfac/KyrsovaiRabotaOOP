@@ -4,8 +4,6 @@ import shop.application.*;
 import shop.domain.*;
 import shop.infrastructure.*;
 
-import javax.swing.*;
-
 public class Main {
     public static void main(String[] args) {
         try {
@@ -42,7 +40,6 @@ public class Main {
         productService.addProduct(registry.create("Продукты питания", productService.nextId(), "Молоко", 120, 20, "2"));
         productService.addProduct(registry.create("Продукты питания", productService.nextId(), "Хлеб", 60, 30, "10"));
 
-        SwingUtilities.invokeLater(() ->
-                new ShopApp(productService, cartService, registry).setVisible(true));
+        ShopApp.launchApp(productService, cartService, registry);
     }
 }
